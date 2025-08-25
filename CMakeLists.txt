@@ -261,6 +261,12 @@ advanced_option(
 )
 
 advanced_option(
+    SLANG_USE_EXISTING_LZ4_TARGET
+    "Build using user supplied LZ4 target"
+    OFF
+)
+
+advanced_option(
     SLANG_EXCLUDE_DAWN
     "Optionally exclude webgpu_dawn from the build"
     OFF

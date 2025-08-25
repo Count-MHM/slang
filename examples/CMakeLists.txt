@@ -84,7 +84,7 @@ if(SLANG_ENABLE_EXAMPLES)
             slang-rhi
             slang
             platform
-            stb
+            slang-imgui
             $<$<BOOL:${SLANG_ENABLE_CUDA}>:CUDA::cuda_driver>
         FOLDER examples
     )

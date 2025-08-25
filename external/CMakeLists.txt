@@ -63,21 +63,30 @@ endif()
 # LZ4
 if(NOT ${SLANG_USE_SYSTEM_LZ4})
     set(LZ4_BUNDLED_MODE ON)
-    if(NOT SLANG_OVERRIDE_LZ4_PATH)
-        add_subdirectory(lz4/build/cmake EXCLUDE_FROM_ALL ${system})
+    if(SLANG_USE_EXISTING_LZ4_TARGET)
+        if(NOT TARGET lz4_static)
+            message(
+                FATAL_ERROR
+                "SLANG_USE_EXISTING_LZ4_TARGET is ON but lz4_static target is not available"
+            )
+        endif()
     else()
-        add_subdirectory(
-            ${SLANG_OVERRIDE_LZ4_PATH}/lz4/build/cmake
-            lz4/build/cmake
-            EXCLUDE_FROM_ALL
-            ${system}
-        )
-    endif()
-    if(MSVC)
-        target_compile_options(
-            lz4_static
-            PRIVATE /wd5045 /wd4820 /wd4711 /wd6385 /wd6262
-        )
+        if(NOT SLANG_OVERRIDE_LZ4_PATH)
+            add_subdirectory(lz4/build/cmake EXCLUDE_FROM_ALL ${system})
+        else()
+                add_subdirectory(
+                    ${SLANG_OVERRIDE_LZ4_PATH}/lz4/build/cmake
+                    lz4/build/cmake
+                    EXCLUDE_FROM_ALL
+                    ${system}
+                )
+        endif()
+        if(MSVC)
+            target_compile_options(
+                lz4_static
+                PRIVATE /wd5045 /wd4820 /wd4711 /wd6385 /wd6262
+            )
+        endif()
     endif()
 endif()
 
@@ -180,25 +189,25 @@ if(SLANG_ENABLE_SLANG_GLSLANG)
 endif()
 
 # imgui
-add_library(imgui INTERFACE)
+add_library(slang-imgui INTERFACE)
 if(NOT SLANG_OVERRIDE_IMGUI_PATH)
     target_include_directories(
-        imgui
+        slang-imgui
         ${system}
         INTERFACE "${CMAKE_CURRENT_LIST_DIR}/imgui"
     )
 else()
     target_include_directories(
-        imgui
+        slang-imgui
         ${system}
         INTERFACE "${SLANG_OVERRIDE_IMGUI_PATH}/imgui"
     )
 endif()
 
 # stb
-add_library(stb INTERFACE)
+add_library(slang-stb INTERFACE)
 target_include_directories(
-    stb
+    slang-stb
     ${system}
     INTERFACE "${CMAKE_CURRENT_LIST_DIR}/stb"
 )

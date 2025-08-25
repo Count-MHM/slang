@@ -138,7 +138,7 @@ if(SLANG_ENABLE_GFX)
             slang
             Vulkan-Headers
             metal-cpp
-            stb
+            slang-stb
             $<$<BOOL:${SLANG_ENABLE_XLIB}>:X11::X11>
             $<$<BOOL:${SLANG_ENABLE_CUDA}>:CUDA::cuda_driver>
             $<$<BOOL:${SLANG_ENABLE_NVAPI}>:${NVAPI_LIBRARIES}>
@@ -197,8 +197,8 @@ if(SLANG_ENABLE_GFX)
         USE_FEWER_WARNINGS
         LINK_WITH_PRIVATE
             core
-            imgui
-            stb
+            slang-imgui
+            slang-stb
             $<$<BOOL:${SLANG_ENABLE_XLIB}>:X11::X11>
             $<$<BOOL:${SLANG_ENABLE_SLANG_RHI}>:slang-rhi>
             "$<$<PLATFORM_ID:Darwin>:-framework Cocoa>"
@@ -208,7 +208,7 @@ if(SLANG_ENABLE_GFX)
         EXTRA_COMPILE_DEFINITIONS_PRIVATE
             $<$<BOOL:${SLANG_ENABLE_XLIB}>:SLANG_ENABLE_XLIB=1>
         INCLUDE_FROM_PRIVATE
-            imgui
+            slang-imgui
             $<$<BOOL:${SLANG_ENABLE_SLANG_RHI}>:slang-rhi>
         INCLUDE_DIRECTORIES_PUBLIC
             .
@@ -268,7 +268,7 @@ if(SLANG_ENABLE_TESTS)
             core
             compiler-core
             slang
-            stb
+            slang-stb
             ${CMAKE_DL_LIBS}
             Threads::Threads
         INCLUDE_FROM_PRIVATE $<$<BOOL:${SLANG_ENABLE_SLANG_RHI}>:slang-rhi>
@@ -333,7 +333,7 @@ if(SLANG_ENABLE_TESTS)
                 core
                 slang
                 unit-test
-                stb
+                slang-stb
                 platform
                 $<$<BOOL:${SLANG_ENABLE_SLANG_RHI}>:slang-rhi>
             INCLUDE_FROM_PRIVATE $<$<BOOL:${SLANG_ENABLE_SLANG_RHI}>:slang-rhi>
@@ -361,7 +361,7 @@ if(SLANG_ENABLE_TESTS)
                     slang
                     slang-rhi
                     platform
-                    stb
+                    slang-stb
                     $<$<BOOL:${SLANG_ENABLE_CUDA}>:CUDA::cuda_driver>
                 EXTRA_COMPILE_DEFINITIONS_PRIVATE
                     $<$<BOOL:${SLANG_ENABLE_CUDA}>:RENDER_TEST_CUDA>
